@@ -8,8 +8,8 @@ def get_connection():
     """
     connection = mysql.connector.connect(
         # Change to 127.0.0.1 when testing/debugging
-        # Change to localhost when in production with docker
-        host="127.0.0.1",
+        # Change to db when in production with docker
+        host="db",
         user="user",
         password="root",
         database="health_dashboard"
