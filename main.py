@@ -1006,26 +1006,15 @@ def get_server_health(server_id: int, request: Request):
 
     # Ubuntu VM: collect remote metrics through SSH
     try:
-        # Select SSH username based on the remote server
-                # SSH usernames for each remote server
-        ssh_usernames = {
-            "192.168.56.101": "seed",
-            "192.168.56.10": "kali"
-        }
-
-        ssh_username = ssh_usernames.get(
-            server["hostname"]
-        )
-
+        ssh_username = os.environ.get("SSH_USER")
         if not ssh_username:
-            raise SSHMonitorError(
-                f"No SSH username configured for {server['hostname']}"
-            )
+            raise SSHMonitorError("Set SSH_USER to collect remote server metrics")
 
         metrics = get_remote_health(
             hostname=server["hostname"],
             username=ssh_username,
-            port=server["ssh_port"]
+            port=server["ssh_port"],
+            key_filename=os.environ.get("SSH_KEY_FILE") or None,
         )
 
         return {"status": "online", **metrics}
