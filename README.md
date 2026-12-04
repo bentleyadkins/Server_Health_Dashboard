@@ -4,11 +4,11 @@ UTC Senior Capstone Project - A dashboard application that monitors the health m
 
 ## Prerequistes
 
-1. Download XAMPP for hosting the mySQL server on your local machine. If you already have a database you will need to change the parameters in database.py to make the connection.
+1. Install Docker Desktop to run the application and its MySQL database with Docker Compose. XAMPP is only needed if you want to run MySQL outside Docker.
 
 [XAMPP Download](https://www.apachefriends.org/download.html)
 
-2. Download Docker Desktop for your machine to host the Docker container.
+2. Download Docker Desktop for your machine to host the Docker containers.
 
 [Docker (Windows Download)](https://docs.docker.com/desktop/setup/install/windows-install/)
 
@@ -16,22 +16,24 @@ UTC Senior Capstone Project - A dashboard application that monitors the health m
 
 ## Quickstart/Docker Build
 
-The quickstart steps will take you through building up the docker container and running the FastAPI application. 
+From the project directory, build and start the application and MySQL database:
 
-1. Navigate to the Dockerfile Repo and build up the container
-```
-docker build -t server_heath_dashboard .
-```
-
-2. Run the container and expose port 8000 with the FastAPI application
-```
-docker run -d --name server_health_dashboard -p 8000:8000 server_health_dashboard
+```powershell
+docker compose up --build -d
 ```
 
-3. This creates a docker service image spinning up the mysql database
+Check that both services are running, then open the dashboard:
+
+```powershell
+docker compose ps
 ```
-docker compose up -d
+
+```text
+http://localhost:8000/
 ```
+
+To follow application logs, run `docker compose logs -f app` and press Ctrl+C
+when finished. To stop the containers, run `docker compose down`.
 
 ## Development, Testing, Debugging
 
