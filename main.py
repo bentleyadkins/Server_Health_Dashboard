@@ -1,9 +1,7 @@
 from datetime import datetime, timedelta, timezone
-from pathlib import Path
 from pydantic import BaseModel, Field
 from fastapi import FastAPI, HTTPException, Request, Form
 from fastapi.responses import HTMLResponse, RedirectResponse
-from fastapi.staticfiles import StaticFiles
 from starlette.middleware.sessions import SessionMiddleware
 from auth import verify_password
 
@@ -12,7 +10,9 @@ from database import *
 import os
 import ipaddress
 import socket
+from pathlib import Path
 from fastapi import Form
+from fastapi.staticfiles import StaticFiles
 import psutil
 from ssh_monitor import get_remote_health, SSHMonitorError
 import asyncio
@@ -69,7 +69,7 @@ LOGIN_TEMPLATE = """
             border: 1px solid rgba(192, 132, 252, .25);
             box-shadow: 0 20px 70px rgba(0, 0, 0, .45);
         }
-        .login-logo { display: block; width: 190px; height: 190px; margin: 0 auto; object-fit: contain; border-radius: 12px; box-shadow: 0 0 30px rgba(168, 85, 247, .25); }
+        .login-logo { display: block; width: 160px; height: 160px; margin: 0 auto; object-fit: contain; }
         .login-card .form-label { color: #cbd5e1; }
         .login-card .form-control { color: #fff; background: #10152a; border-color: #343253; }
         .login-card .form-control:focus { border-color: #a855f7; box-shadow: 0 0 0 .2rem rgba(168, 85, 247, .2); }
@@ -80,8 +80,8 @@ LOGIN_TEMPLATE = """
 <body>
     <div class="login-card card p-4 p-md-5">
         <div class="text-center mb-4">
-            <img class="login-logo" src="/static/hivemind-logo.png" alt="HiveMind Metrics logo">
-            <p class="text-secondary small mt-3">Helping all of your servers think alike.</p>
+            <img class="login-logo" src="/static/hivemind-logo.png" alt="HiveMind Metrics">
+            <p class="text-secondary small">Helping all of your servers think alike.</p>
         </div>
         %%ERROR%%
         <form method="POST" action="/login">
@@ -172,20 +172,17 @@ HTML_TEMPLATE = """
             align-items: center;
             padding: 10px 12px 24px;
             margin-bottom: 24px;
-            color: #fff;
             text-align: center;
             border-bottom: 1px solid rgba(255,255,255,.1);
         }
         .brand-emblem {
             display: block;
-            width: 190px;
-            height: 190px;
-            margin-bottom: 10px;
+            width: 100%;
+            max-width: 205px;
+            height: auto;
+            margin-bottom: 14px;
             object-fit: contain;
-            filter: drop-shadow(0 0 18px rgba(168, 85, 247, .35));
         }
-        .sidebar-brand h1 { margin: 0; font: 700 1.12rem Georgia, serif; letter-spacing: 1.5px; }
-        .sidebar-brand p { margin: 5px 0 0; color: #c4b5fd; font-size: .62rem; letter-spacing: 4px; text-transform: uppercase; }
         .sidebar .nav { position: relative; z-index: 1; }
         .sidebar .nav-link {
             display: flex;
@@ -297,8 +294,7 @@ HTML_TEMPLATE = """
         @media (max-width: 760px) {
             .sidebar { width: 76px; padding: 18px 8px; }
             .sidebar-brand { padding: 5px 0 15px; }
-            .brand-emblem { width: 58px; height: 58px; margin-bottom: 10px; object-fit: cover; object-position: center 35%; }
-            .sidebar-brand h1, .sidebar-brand p { display: none; }
+            .brand-emblem { width: 52px; margin-bottom: 10px; }
             .sidebar .nav-link { justify-content: center; padding: 12px 4px; font-size: 0; }
             .sidebar .nav-link i { margin: 0 !important; font-size: 1rem; }
             .main-content { margin-left: 76px; padding: 24px 16px 85px; }
@@ -850,7 +846,7 @@ async def lifespan(app: FastAPI):
 app = FastAPI(lifespan=lifespan)
 app.mount(
     "/static",
-    StaticFiles(directory=str(Path(__file__).resolve().parent / "static")),
+    StaticFiles(directory=Path(__file__).resolve().parent / "static"),
     name="static",
 )
 #app.include_router(login_router)

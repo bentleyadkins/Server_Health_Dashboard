@@ -28,7 +28,7 @@ services:
     ports:
       - "8000:8000"
     environment:
-      SSH_USER: bentley
+      SSH_USER: bentley # Change based on SSH user from VM
       SSH_KEY_FILE: /root/.ssh/id_ed25519
     volumes:
       - type: bind
