@@ -202,8 +202,7 @@ public key in `~/.ssh/authorized_keys`. The `SSH_KEY_FILE` value should remain
 `/root/.ssh/id_ed25519`; Compose mounts the Windows
 `$USERPROFILE\.ssh\health-dashboard` directory at `/root/.ssh`.
 
-Test the key and host entry from Windows PowerShell first (replace `bentley`
-with your Ubuntu username if needed):
+Test the key and host entry from Windows PowerShell first (replace with your Ubuntu username):
 
 ```powershell
 ssh -i "$HOME\.ssh\health-dashboard\id_ed25519" `
